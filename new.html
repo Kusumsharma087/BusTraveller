@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusTraveller</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        color: #222;
+        background: #fff;
+      }
+
+      * {
+        margin: 0px;
+        padding: 0px;
+      }
+      /* laptop view     */
+      NAV {
+        display: flex;
+        justify-content: space-around;
+        padding: 20px;
+        border-radius: 20px;
+        margin: 30px;
+        width: 90%;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .logo {
+        font-size: 20px;
+      }
+      ul {
+        display: flex;
+        gap: 20px;
+        list-style-type: none;
+        font-weight: bolder;
+      }
+      ul li:hover {
+        color: yellow;
+        cursor: pointer;
+      }
+      .bar {
+        display: none;
+      }
+      /* phone view */
+      @media only screen and (max-width: 500) {
+        ul {
+          display: none;
+        }
+        .bar {
+          display: block;
+        }
+      }
+      .button {
+        padding: 10px 30px;
+        background-color: rgb(40, 135, 255);
+        border-radius: 10px;
+        border: none;
+        font-weight: bolder;
+        font-size: medium;
+        color: #f9f9f9;
+      }
+
+      /* Hero */
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: url("./background6.jpg") no-repeat center/cover;
+        padding: 60px;
+        border-radius: 20px;
+        color: black;
+        margin: 20px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+        margin: 20px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: royalblue;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+
+      /* Destinations */
+      .destinations {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .destinations .cards {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+
+      .card {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 15px;
+        text-align: left;
+        width: 300px;
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+
+      .rating {
+        background: royalblue;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      /* Features */
+      .features {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .feature-boxes {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 100px;
+        height: 150px;
+      }
+
+      .feature-boxes .box {
+        background: #f0f0f0;
+        padding: 20px;
+        border-radius: 12px;
+        flex: 1;
+        text-align: left;
+      }
+
+      /* About */
+      .about {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        padding: 60px 20px;
+      }
+
+      .about img {
+        width: 400px;
+        border-radius: 12px;
+      }
+          
+
+      .about-text {
+        max-width: 1000px;
+      }
+
+
+      .about-btn{
+        width: 1000px;
+        height: 50px;
+
+      }
+
+
+
+      /* Stats */
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 50px;
+      }
+
+      .stat {
+        background: #f0f0f0;
+        padding: 30px;
+        border-radius: 15px;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      /* Temple */
+      .temple {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .temple-boxes {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+        justify-content: center;
+      }
+
+      .t-box {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 12px;
+        width: 300px;
+      }
+
+      /* Footer */
+      footer {
+        background: #f0f0f0;
+        padding: 40px 20px;
+        margin-top: 50px;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 20px;
+      }
+
+      .footer-content div {
+        flex: 1;
+      }
+
+      .footer-content ul {
+        list-style: none;
+      }
+
+      .footer-content ul li {
+        margin-bottom: 10px;
+      }
+
+      footer input {
+        padding: 8px;
+        width: 80%;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      footer button {
+        margin-top: 10px;
+      }
+
+      copyright {
+        text-align: center;
+        display: block;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo" style="font-size: x-large; font-weight: bolder">
+        BusTraveller
+      </div>
+      <ul>
+        <li>HOME</li>
+        <li>ABOUT</li>
+        <li>TOUR</li>
+        <li>PACKAGE</li>
+        <li>CONTACT</li>
+      </ul>
+      <div class="bar"></div>
+      <button class="button">BOOK TRIP</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <h4>BUS YOUR TRAVEL JOURNEY</h4>
+        <h1>Where Every <br />Bus Ride Feels <br />Magical!</h1>
+        <a href="#" class="btn">Book A Trip Now</a>
+      </div>
+      <img src="./bus.png" alt="Bus" />
+    </header>
+
+    <!-- Popular Destinations -->
+    <section class="destinations">
+      <h2>Popular Destination</h2>
+      <p>Discover the Most Loved Destination Around the Globe</p>
+      <div class="cards">
+        <div class="card">
+          <img src="./card1.jpg" alt="" />
+          <h4>Sacred Calm at Badrinath Temple.</h4>
+          <p>Badrinath, Uttarakhand, India</p>
+          <span class="rating">⭐ 4.7</span>
+        </div>
+        <div class="card">
+          <img src="./card2.jpg" alt="" />
+          <h4>Divine Majesty at Jagannath Temple.</h4>
+          <p>Puri, Odisha, India</p>
+          <span class="rating">⭐ 4.8</span>
+        </div>
+        <div class="card">
+          <img src="./card3.webp" alt="" />
+          <h4>Spiritual Serenity at Neem Karoli Temple.</h4>
+          <p>Dehradun, India</p>
+          <span class="rating">⭐ 4.5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <h2>Bus Travel, the Easy Way!</h2>
+      <p>Effortless planning for Your Next Adventure</p>
+      <div class="feature-boxes">
+        <div class="box">Seamless Booking Process</div>
+        <div class="box">Tailored Itineraries</div>
+        <div class="box">Expert Local Insights</div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+      <div class="about-img">
+        <img src="./showcase.webp" alt="">
+      </div>
+      <div class="about-text">
+        <h1 style="font-weight: xx-lighter; font-size: xx-large;">Ignite Your Wanderlust with Every Bus Ride</h1> <br><br>
+        <p>
+          Traveling by bus offers comfort and stunning views on your way to
+          amazing destinations. With spacious seats and air conditioning, you
+          can relax and enjoy the ride, whether you're heading to a vibrant city
+          or a peaceful getaway. It’s the perfect way to travel affordably and
+          conveniently while experiencing the beauty of the journey.
+        </p>
+        <br />
+        <p>
+          Explore the World by Bus with Ease Hop on a bus and experience the joy
+          of travel at your own pace. From comfortable seating to scenic routes,
+          our buses offer the perfect way to explore cities, nature, and
+          everything in between. Whether it's a quick trip or a long adventure,
+          sit back, relax, and enjoy the ride.
+        </p>
+        <br /><br /><br />
+        <div class="about-btn">
+         <a href="./showcase2.jpeg"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat">
+        10+ <br />
+        Years Experience
+      </div>
+      <div class="stat">
+        1000+ <br />
+        Happy Clients
+      </div>
+    </section>
+
+    <!-- Temple Bus Travel -->
+    <section class="temple">
+      <h2>Discover Peace, Culture, and Devotion with Our Temple Bus Travels</h2>
+      <p>Witness Stunning Landscapes from the Comfort of Your Bus Seat</p>
+      <div class="temple-boxes">
+        <div class="t-box">
+          <h4>Your Road, Your Story</h4>
+          <p>
+            Experience the freedom of travel with our comfortable and reliable
+            bus trips...
+          </p>
+        </div>
+        <div class="t-box">
+          <h4>Coastal Wonders</h4>
+          <p>Embark on a journey through the mesmerizing coastal wonders...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="about">
+          <h3>BusTraveller</h3>
+          <p>
+            Explore the world with ease and excitement through our all-in-one
+            bus travel platform.
+          </p>
+        </div>
+        <div class="links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li>Home</li>
+            <li>Bus</li>
+            <li>Hotels</li>
+            <li>Cruise</li>
+          </ul>
+        </div>
+        <div class="contact">
+          <h4>Contact Us</h4>
+          <p>📞 +91 12345 67890</p>
+          <p>✉ info@BusTraveller</p>
+          <p>📍 Agra, India</p>
+        </div>
+        <div class="subscribe">
+          <h4>Subscribe</h4>
+          <input type="email" placeholder="Enter your email" />
+          <button class="btn">Subscribe</button>
+        </div>
+      </div>
+      <p class="copyright">© 2025 Code Prashit. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
